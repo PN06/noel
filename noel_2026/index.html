@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Món Quà Giáng Sinh</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Tuyết rơi nhẹ nền cho màn hình khóa & hộp quà -->
+  <canvas id="bgSnowCanvas" aria-hidden="true"></canvas>
+
+  <!-- BƯỚC 1: Bàn phím số nhập PIN trực tiếp trên màn hình -->
+  <main id="screen-lock" class="screen active">
+    <div class="pin-card" id="pinCard">
+      <h1 class="pin-title">Nhập pass để mở nhé</h1>
+
+      <div class="pin-dots" id="pinDots" aria-label="Tiến trình nhập mật khẩu 8 số">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="pin-sep" aria-hidden="true">-</span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        </div>
+        
+            
+
+      <!-- Bàn phím số trên màn hình -->
+      <div class="keypad" role="group" aria-label="Bàn phím số">
+        <button type="button" class="key-btn" data-key="1">1</button>
+        <button type="button" class="key-btn" data-key="2">2</button>
+        <button type="button" class="key-btn" data-key="3">3</button>
+        <button type="button" class="key-btn" data-key="4">4</button>
+        <button type="button" class="key-btn" data-key="5">5</button>
+        <button type="button" class="key-btn" data-key="6">6</button>
+        <button type="button" class="key-btn" data-key="7">7</button>
+        <button type="button" class="key-btn" data-key="8">8</button>
+        <button type="button" class="key-btn" data-key="9">9</button>
+        <span class="key-spacer" aria-hidden="true"></span>
+        <button type="button" class="key-btn" data-key="0">0</button>
+        <button type="button" class="key-btn key-del" data-action="delete" aria-label="Xóa số">×</button>
+      </div>
+
+      <p id="pinError" class="pin-error" role="alert"></p>
+      <p class="pin-hint">Gợi ý: <code>2412-2512</code></p>
+    </div>
+  </main>
+
+  <!-- BƯỚC 2: Hộp quà tương tác -->
+  <section id="screen-gift" class="screen" aria-label="Hộp quà Giáng sinh">
+    <div class="gift-stage">
+      <h2 class="gift-title">Bạn có một hộp quà đang chờ!</h2>
+      <p class="gift-subtitle">Bấm vào hộp quà để mở ra điều bất ngờ</p>
+
+      <button id="giftBox" class="gift-box" type="button" aria-label="Mở hộp quà">
+        <div class="gift-lid">
+          <div class="bow">
+            <span></span>
+            <span></span>
+          </div>
+          <div class="ribbon-h"></div>
+        </div>
+        <div class="gift-body">
+          <div class="ribbon-v"></div>
+        </div>
+        <div class="gift-shadow"></div>
+      </button>
+    </div>
+  </section>
+
+  <!-- BƯỚC 3: Cây thông Particle Art + Ông già Noel bay + Đàn bướm -->
+  <section id="screen-scene" class="screen" aria-label="Không gian Giáng sinh ánh sáng">
+    <canvas id="sceneCanvas"></canvas>
+
+    <header class="scene-hud">
+      <div class="hud-message">
+        <h2>Merry Christmas</h2>
+        <p>Đêm Giáng sinh an lành và không lạnh</p>
+      </div>
+      <div class="hud-controls">
+        <button id="toggleMusicBtn" class="hud-btn" type="button">Nhạc: Bật</button>
+        <button id="toggleSnowBtn" class="hud-btn" type="button">Tuyết: Bật</button>
+        <button id="resetBtn" class="hud-btn secondary" type="button">Khóa lại</button>
+      </div>
+    </header>
+
+    <!-- Đồi tuyết trắng phía dưới -->
+    <div class="snow-hill-footer" aria-hidden="true">
+      <p class="tap-hint">Chạm vào cây thông nhé 🎄</p>
+    </div>
+
+    <!-- Modal bảng lời chúc lộng lẫy -->
+    <div id="wishModal" class="wish-overlay" role="dialog" aria-modal="true" aria-labelledby="wishTitle">
+      <div class="wish-card">
+        <div class="wish-glow"></div>
+        <div class="wish-badge">✦ Noel 2026 ✦</div>
+        <h3 id="wishTitle" class="wish-title">Chào Bé Cá</h3>
+        <p id="wishBody" class="wish-body"></p>
+        <button id="closeWishBtn" class="wish-close-btn" type="button">Đóng</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
