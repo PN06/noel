@@ -196,7 +196,7 @@
     showScreen(screenLock);
   });
 
-  // ==================== CANVAS: CÂY THÔNG TÁN KHÍT + GỐC RÕ NÉT + 8 CÁ & 10 CÁ NÓC + ÔNG GIÀ NOEL ====================
+  // ==================== CANVAS: CÂY THÔNG TỰ CO GIÃN + 8 CÁ & 10 CÁ NÓC + ÔNG GIÀ NOEL ====================
   const sceneApp = (() => {
     const canvas = document.getElementById("sceneCanvas");
     const ctx = canvas.getContext("2d");
@@ -235,8 +235,10 @@
 
     function buildScene() {
       treeParticles3D = [];
-      const treeH = Math.min(h * 0.65, 500);
-      const maxR = treeH * 0.54;
+      // Tự co giãn thông minh theo cả chiều rộng (điện thoại/đa nhiệm) lẫn chiều cao (laptop)
+      const isNarrow = w < 640;
+      const treeH = Math.min(h * (isNarrow ? 0.54 : 0.65), w * 1.15, 500);
+      const maxR = Math.min(treeH * 0.52, w * (isNarrow ? 0.36 : 0.32));
 
       // 1. THÂN TRỤ GỖ: Rõ nét ở gốc dưới cùng, làm mờ dần phần bị tán lá che
       const bottomTierY = -treeH * 0.13;
@@ -368,11 +370,12 @@
       }
 
       // 4. Cụm hộp quà dưới gốc cây
+      const giftScale = isNarrow ? 0.72 : 1;
       const giftConfigs = [
-        { ox: -84, oz: 24, width: 48, height: 38, c: "#fb7185" },
-        { ox: 12, oz: 46, width: 58, height: 46, c: "#fbbf24" },
-        { ox: 78, oz: -18, width: 50, height: 36, c: "#a78bfa" },
-        { ox: -38, oz: -46, width: 44, height: 34, c: "#38bdf8" },
+        { ox: -84 * giftScale, oz: 24 * giftScale, width: 48 * giftScale, height: 38 * giftScale, c: "#fb7185" },
+        { ox: 12 * giftScale, oz: 46 * giftScale, width: 58 * giftScale, height: 46 * giftScale, c: "#fbbf24" },
+        { ox: 78 * giftScale, oz: -18 * giftScale, width: 50 * giftScale, height: 36 * giftScale, c: "#a78bfa" },
+        { ox: -38 * giftScale, oz: -46 * giftScale, width: 44 * giftScale, height: 34 * giftScale, c: "#38bdf8" },
       ];
       giftConfigs.forEach((g) => {
         for (let i = 0; i < 130; i++) {
@@ -404,7 +407,7 @@
         o: Math.random() * 0.65 + 0.25,
       }));
 
-      // 6. ĐÀN 8 CÁ & 10 CÁ NÓC MÀU NEON SÁNG NỔI BẬT (TỔNG 18 CON)
+      // 6. ĐÀN 8 CÁ & 10 CÁ NÓC MÀU NEON SÁNG NỔI BẬT (TỰ CO GIÃN THEO MÀN HÌNH)
       const fishPalettes = [
         { c: "#00f2fe", f: "#e0f2fe" }, // Xanh cyan sáng rực
         { c: "#ff4ecd", f: "#fce7f3" }, // Hồng neon
@@ -417,16 +420,17 @@
         ...Array(8).fill("fish"),
         ...Array(10).fill("puffer"),
       ];
+      const creatureScaleFactor = Math.min(1, Math.max(0.55, w / 680));
       seaCreatures = creatureTypes.map((type, idx) => {
         const pal = fishPalettes[idx % fishPalettes.length];
         return {
           type,
-          orbitX: w * (0.24 + Math.random() * 0.24),
-          orbitY: h * (0.12 + Math.random() * 0.24),
-          centerY: h * (0.26 + Math.random() * 0.46),
+          orbitX: w * (isNarrow ? 0.34 + Math.random() * 0.08 : 0.24 + Math.random() * 0.22),
+          orbitY: h * (0.10 + Math.random() * 0.18),
+          centerY: h * (isNarrow ? 0.30 + Math.random() * 0.38 : 0.26 + Math.random() * 0.46),
           speed: 0.0028 + Math.random() * 0.0042,
           phase: (idx / creatureTypes.length) * Math.PI * 2 + Math.random() * 0.4,
-          scale: type === "puffer" ? 0.56 + Math.random() * 0.48 : 0.60 + Math.random() * 0.45,
+          scale: (type === "puffer" ? 0.54 + Math.random() * 0.42 : 0.58 + Math.random() * 0.40) * creatureScaleFactor,
           color: pal.c,
           finColor: pal.f,
         };
@@ -535,15 +539,16 @@
       }
     }
 
-    // ==================== ÔNG GIÀ NOEL & TUẦN LỘC THỰC TẾ, CÓ KHỐI ĐỔ BÓNG ====================
+    // ==================== ÔNG GIÀ NOEL & TUẦN LỘC (TỰ CO GIÃN KHÔNG BỊ CẮT MÉP) ====================
     function drawFlyingSanta() {
       const t = time * 0.0046;
-      const rx = Math.max(130, w * 0.34);
-      const ry = Math.max(55, h * 0.15);
+      const isNarrow = w < 640;
+      const scale = Math.min(1.18, Math.max(0.48, w / 860));
+      const rx = Math.max(40, w * (isNarrow ? 0.26 : 0.34));
+      const ry = Math.max(25, h * (isNarrow ? 0.07 : 0.13));
       const sx = w / 2 + Math.sin(t) * rx;
-      const sy = h * 0.22 + Math.sin(t * 2) * ry * 0.55;
+      const sy = h * (isNarrow ? 0.27 : 0.22) + Math.sin(t * 2) * ry * 0.55;
       const dir = Math.cos(t) >= 0 ? 1 : -1;
-      const scale = Math.min(1.22, Math.max(0.76, w / 900));
 
       if (time % 2 === 0) {
         sleighTrail.push({
@@ -812,7 +817,7 @@
       ctx.clearRect(0, 0, w, h);
 
       const cx = w / 2;
-      const baseBottom = h - 66;
+      const baseBottom = h - (w < 640 ? 58 : 66);
       const rot = time * 0.0045;
 
       const glow = ctx.createRadialGradient(cx, h * 0.56, 20, cx, h * 0.56, Math.min(w, h) * 0.48);
