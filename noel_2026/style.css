@@ -25,6 +25,7 @@ body {
   color: var(--text-main);
   background: radial-gradient(circle at 50% 42%, #0e2646 0%, var(--bg-mid) 56%, var(--bg-deep) 100%);
   min-height: 100vh;
+  min-height: 100dvh;
   overflow: hidden;
   user-select: none;
 }
@@ -659,10 +660,31 @@ body {
 
 @media (max-width: 640px) {
   .scene-hud {
+    top: 14px;
+    left: 14px;
+    right: 14px;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    text-align: center;
+    gap: 0.55rem;
+  }
+  .hud-message h2 {
+    font-size: 1.25rem;
+  }
+  .hud-message p {
+    font-size: 0.8rem;
+  }
+  .hud-btn {
+    padding: 0.38rem 0.72rem;
+    font-size: 0.76rem;
+  }
+  .snow-hill-footer {
+    height: 74px;
+  }
+  .tap-hint {
+    font-size: 0.9rem;
   }
   .wish-title {
-    font-size: 1.65rem;
+    font-size: 1.6rem;
   }
 }
