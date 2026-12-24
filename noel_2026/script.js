@@ -8,7 +8,8 @@
     "Mong mọi muộn phiền trong bạn được xoa dịu, mọi khoảng cách dần thu hẹp và những điều tử tế sẽ luôn tìm đến bên bạn.",
     "Dù hành trình riêng của bạn đang đi qua những ngày nắng hay mưa, hy vọng bạn vẫn luôn giữ vững ánh sáng, niềm tin và những điều đáng trân trọng.",
     "Chúc riêng bạn một mùa Giáng sinh ấm áp, một trái tim an yên và một cuộc đời ngập tràn yêu thương.",
-    "✨ Merry Christmas & Happy New Year, gửi tặng bạn!🎁",
+    "✨ Merry Christmas 🎄 & Mùa đông không lạnh",
+    "Gửi tặng bạn 🎁",
 
     "\nGood Luck!!",
   ];
