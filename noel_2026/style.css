@@ -618,27 +618,64 @@ body {
 
 .wish-body {
   min-height: 112px;
-  max-height: 55vh;
-  overflow-y: auto;
+  max-height: none;
+  overflow-y: visible;
   font-size: 1.02rem;
-  line-height: 1.65;
+  line-height: 1.56;
   color: #f8fafc;
-  text-align: left;
-  white-space: pre-wrap;
+  text-align: justify;
+  text-justify: inter-word;
   margin-bottom: 1.65rem;
-  padding-right: 4px;
+  padding-right: 0;
+  /* Ẩn thanh cuộn trên Laptop */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
-.wish-body::after {
-  content: "|";
+.wish-body::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .wish-body {
+    max-height: 55vh;
+    overflow-y: auto;
+    padding-right: 8px;
+    /* Thanh cuộn dạng đường sáng nhẹ trên điện thoại */
+    scrollbar-width: thin;
+    scrollbar-color: rgba(254, 240, 138, 0.38) transparent;
+  }
+
+  .wish-body::-webkit-scrollbar {
+    display: block;
+    width: 3px;
+  }
+
+  .wish-body::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .wish-body::-webkit-scrollbar-thumb {
+    background: rgba(254, 240, 138, 0.38);
+    border-radius: 999px;
+    box-shadow: 0 0 6px rgba(254, 240, 138, 0.45);
+  }
+}
+
+
+/* Con trỏ chạy sát theo từng chữ từ trái sang phải */
+.wish-cursor {
+  display: inline;
   color: #fde047;
-  margin-left: 2px;
-  animation: blinkCursor 0.8s steps(1) infinite;
+  font-weight: 700;
+  margin-left: 1px;
+  animation: blinkCursor 0.75s steps(1) infinite;
 }
 
 @keyframes blinkCursor {
   50% { opacity: 0; }
 }
+
 
 .wish-close-btn {
   padding: 0.72rem 2.2rem;
@@ -687,4 +724,166 @@ body {
   .wish-title {
     font-size: 1.6rem;
   }
+}
+
+
+/* ==================== TRANG TRÍ 4 GÓC & DÂY ĐÈN CHO KHUNG THÔNG ĐIỆP CUỐI ==================== */
+.wish-card {
+  position: relative;
+  overflow: hidden;
+  padding-top: 2.9rem;
+}
+
+.wish-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 30px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.wish-lights::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: -4%;
+  right: -4%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+}
+
+.wish-lights span {
+  position: relative;
+  top: 10px;
+  width: 9px;
+  height: 12px;
+  border-radius: 50% 50% 55% 55%;
+  animation: wishBulbBlink 1.8s ease-in-out infinite;
+}
+
+.wish-lights span:nth-child(4n + 1) {
+  background: #fde047;
+  box-shadow: 0 0 10px #fde047, 0 0 18px rgba(253, 224, 71, 0.6);
+  animation-delay: 0s;
+}
+.wish-lights span:nth-child(4n + 2) {
+  background: #fb7185;
+  box-shadow: 0 0 10px #fb7185, 0 0 18px rgba(251, 113, 133, 0.6);
+  animation-delay: 0.45s;
+}
+.wish-lights span:nth-child(4n + 3) {
+  background: #38bdf8;
+  box-shadow: 0 0 10px #38bdf8, 0 0 18px rgba(56, 189, 248, 0.6);
+  animation-delay: 0.9s;
+}
+.wish-lights span:nth-child(4n + 4) {
+  background: #4ade80;
+  box-shadow: 0 0 10px #4ade80, 0 0 18px rgba(74, 222, 128, 0.6);
+  animation-delay: 1.35s;
+}
+
+@keyframes wishBulbBlink {
+  0%, 100% { opacity: 0.45; transform: scale(0.88); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+/* Khung nét mảnh chữ L ôm 4 góc giúp bố cục sắc nét, khoa học */
+.wish-card::before,
+.wish-card::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  pointer-events: none;
+  border-radius: 18px;
+  border: 1px solid rgba(254, 240, 138, 0.14);
+  z-index: 1;
+}
+
+.wish-card::after {
+  inset: 18px;
+  border-radius: 14px;
+  border: 1px dashed rgba(110, 231, 183, 0.16);
+}
+
+/* 4 góc dạng huy hiệu kính mờ đối xứng, đồng nhất kích thước & có chiều sâu */
+.wish-corner {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+  line-height: 1;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(254, 240, 138, 0.28);
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.35),
+    inset 0 0 12px rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Hàng trên: Bầu trời & mùa đông */
+.wish-corner.tl {
+  top: 26px;
+  left: 20px;
+  border-color: rgba(125, 211, 252, 0.45);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.22);
+  animation: cornerSpin 14s linear infinite;
+}
+
+.wish-corner.tr {
+  top: 26px;
+  right: 20px;
+  border-color: rgba(74, 222, 128, 0.45);
+  box-shadow: 0 0 16px rgba(74, 222, 128, 0.22);
+  animation: cornerFloat 3.6s ease-in-out infinite;
+}
+
+/* Hàng dưới: Sự ấm áp & món quà gửi riêng cho người xem */
+.wish-corner.bl {
+  bottom: 18px;
+  left: 20px;
+  border-color: rgba(251, 191, 36, 0.45);
+  box-shadow: 0 0 16px rgba(251, 191, 36, 0.22);
+  animation: cornerFloat 3.8s ease-in-out infinite 0.5s;
+}
+
+.wish-corner.br {
+  bottom: 18px;
+  right: 20px;
+  border-color: rgba(251, 113, 133, 0.45);
+  box-shadow: 0 0 16px rgba(251, 113, 133, 0.22);
+  animation: cornerFloat 3.4s ease-in-out infinite 1s;
+}
+
+@keyframes cornerSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes cornerFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@media (max-width: 640px) {
+  .wish-corner {
+    width: 36px;
+    height: 36px;
+    font-size: 1.18rem;
+  }
+  .wish-corner.tl { top: 24px; left: 12px; }
+  .wish-corner.tr { top: 24px; right: 12px; }
+  .wish-corner.bl { bottom: 12px; left: 12px; }
+  .wish-corner.br { bottom: 12px; right: 12px; }
 }
