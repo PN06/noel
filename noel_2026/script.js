@@ -1,19 +1,19 @@
 (() => {
   const CORRECT_PIN = "24122512"; // Hiển thị dạng 2412-2512
 
-  const WISH_TEXT =
-    "Noel này chẳng ước gì cao sang, chỉ mong em luôn mạnh khỏe, bình an, ngày nào cũng ngập tràn niềm vui và tiếng cười. " +
-    "Mong những mùa đông sau này, dù gió lạnh có ùa về thì em vẫn luôn cảm thấy ấm áp, chẳng phải co ro vì rét. " +
-    "Chúc em có một đêm Giáng sinh thật vui, được thỏa sức vui chơi, tận hưởng trọn vẹn những khoảnh khắc lung linh và mang về thật nhiều kỷ niệm đẹp. " +
-    "À, nhớ giữ gìn sức khỏe, về nhà an toàn và đừng ham chơi quá kẻo đi lạc nhé!\n\n" +
+    const WISH_PARAGRAPHS = [
+    "🎄 MERRY CHRISTMAS – GIÁNG SINH AN LÀNH ❤️",
+    "Nếu bạn đang đọc những dòng này, mong rằng mùa Giáng sinh năm nay sẽ mang đến cho bạn thật nhiều niềm vui, sức khỏe và bình an.",
+    "Nếu bạn đang hạnh phúc, chúc bạn luôn giữ được nụ cười rạng rỡ. Nếu bạn đang gặp khó khăn, mong bạn sớm tìm thấy hy vọng. Nếu đôi lúc thấy cô đơn, hãy nhớ rằng bạn vẫn luôn xứng đáng được yêu thương; và những nỗ lực âm thầm của bạn rồi sẽ gặt hái thành quả xứng đáng.",
+    "Mong mọi muộn phiền trong bạn được xoa dịu, mọi khoảng cách dần thu hẹp và những điều tử tế sẽ luôn tìm đến bên bạn.",
+    "Dù hành trình riêng của bạn đang đi qua những ngày nắng hay mưa, hy vọng bạn vẫn luôn giữ vững ánh sáng, niềm tin và những điều đáng trân trọng.",
+    "Chúc riêng bạn một mùa Giáng sinh ấm áp, một trái tim an yên và một cuộc đời ngập tràn yêu thương.",
+    "✨ Merry Christmas & Happy New Year, gửi tặng bạn!🎁",
 
-    "Ngoài ra, mong em tăng thêm vài phần hiền ngoan. " +
-    "Biết đâu trong tương lai, thị trường lao động lại xuất hiện một vị trí đặc biệt: không yêu cầu bằng cấp, không giới hạn kinh nghiệm, " +
-    "chỉ cần chăm chỉ, ngoan ngoãn, biết nấu ăn, dọn dẹp và có tinh thần phục vụ tốt. " +
-    "Phúc lợi hấp dẫn, chế độ đãi ngộ thương lượng, môi trường làm việc thân thiện, cụ thể là gì chắc hẳn em đã biết 🙄.\n" +
+    "\nGood Luck!!",
+  ];
 
-    "Thế nhé bé cá osin😘.\n" +
-    "Good Luck!!❤️";
+
 
   const screenLock = document.getElementById("screen-lock");
   const screenGift = document.getElementById("screen-gift");
@@ -30,8 +30,32 @@
   const resetBtn = document.getElementById("resetBtn");
 
   const wishModal = document.getElementById("wishModal");
+  const wishCard = wishModal ? wishModal.querySelector(".wish-card") : null;
   const wishBody = document.getElementById("wishBody");
   const closeWishBtn = document.getElementById("closeWishBtn");
+
+  // Tự động gắn dây đèn nhiều sắc màu & 4 góc trang trí vào khung thông điệp cuối
+  if (wishCard && !wishCard.querySelector(".wish-lights")) {
+    const lights = document.createElement("div");
+    lights.className = "wish-lights";
+    for (let i = 0; i < 12; i++) {
+      lights.appendChild(document.createElement("span"));
+    }
+    wishCard.appendChild(lights);
+
+    const corners = [
+      { cls: "tl", icon: "❄️" },
+      { cls: "tr", icon: "🎄" },
+      { cls: "bl", icon: "🏠" },
+      { cls: "br", icon: "🎁" },
+    ];
+    corners.forEach((c) => {
+      const el = document.createElement("div");
+      el.className = `wish-corner ${c.cls}`;
+      el.textContent = c.icon;
+      wishCard.appendChild(el);
+    });
+  }
 
   function showScreen(target) {
     [screenLock, screenGift, screenScene].forEach((el) => el.classList.remove("active"));
@@ -100,18 +124,18 @@
     function resize() {
       w = canvas.width = window.innerWidth;
       h = canvas.height = window.innerHeight;
-      flakes = Array.from({ length: 55 }, () => ({
+      flakes = Array.from({ length: 72 }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        r: Math.random() * 2.4 + 0.8,
-        vy: Math.random() * 0.75 + 0.25,
+        r: Math.random() * 2.5 + 0.8,
+        vy: Math.random() * 0.8 + 0.25,
         vx: (Math.random() - 0.5) * 0.35,
       }));
     }
 
     function draw() {
       ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
+      ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
       for (const f of flakes) {
         f.x += f.vx;
         f.y += f.vy;
@@ -130,7 +154,7 @@
     draw();
   })();
 
-  // ==================== BƯỚC 2: HỘP QUÀ -> RUNG, BẬT NẮP, BÙNG SÁNG -> BẬT NHẠC & HIỆN CÂY THÔNG ====================
+  // ==================== BƯỚC 2: HỘP QUÀ -> BẬT NHẠC & HIỆN CÂY THÔNG ====================
   let isOpening = false;
   giftBox.addEventListener("click", () => {
     if (isOpening) return;
@@ -141,7 +165,6 @@
       showScreen(screenScene);
       sceneApp.start(true);
 
-      // Tự động phát nhạc từ file noel.mp4 trên GitHub khi bắt đầu hiện cây thông
       musicPlayer.play();
       toggleMusicBtn.textContent = "Nhạc: Bật";
 
@@ -152,18 +175,35 @@
   // ==================== BƯỚC 3: MODAL LỜI CHÚC (CHẠY TỪ TRÁI SANG PHẢI, KHÔNG VỠ EMOJI) ====================
   let typeTimer = null;
 
-  function openWishModal() {
+    function openWishModal() {
     wishModal.classList.add("open");
-    wishBody.textContent = "";
+    wishBody.innerHTML = "";
     clearInterval(typeTimer);
-    const chars = Array.from(WISH_TEXT);
-    let i = 0;
+
+    let pIdx = 0;
+    let cIdx = 0;
+    let currentP = document.createElement("p");
+    let currentChars = Array.from(WISH_PARAGRAPHS[0]);
+    wishBody.appendChild(currentP);
+
     typeTimer = setInterval(() => {
-      wishBody.textContent += chars[i++];
+      currentP.textContent += currentChars[cIdx++];
       wishBody.scrollTop = wishBody.scrollHeight;
-      if (i >= chars.length) clearInterval(typeTimer);
-    }, 24);
+
+      if (cIdx >= currentChars.length) {
+        pIdx++;
+        if (pIdx >= WISH_PARAGRAPHS.length) {
+          clearInterval(typeTimer);
+          return;
+        }
+        cIdx = 0;
+        currentP = document.createElement("p");
+        currentChars = Array.from(WISH_PARAGRAPHS[pIdx]);
+        wishBody.appendChild(currentP);
+      }
+    }, 22);
   }
+
 
   function closeWishModal() {
     wishModal.classList.remove("open");
@@ -196,17 +236,26 @@
     showScreen(screenLock);
   });
 
-  // ==================== CANVAS: CÂY THÔNG TỰ CO GIÃN + 8 CÁ & 10 CÁ NÓC + ÔNG GIÀ NOEL ====================
+  // ==================== CANVAS: CÂY THÔNG + PHÁO BÔNG + 7 HIỆU ỨNG MA THUẬT + ÔNG GIÀ NOEL ====================
   const sceneApp = (() => {
     const canvas = document.getElementById("sceneCanvas");
     const ctx = canvas.getContext("2d");
 
     let w = 0, h = 0;
+    let treeHGlobal = 420;
+    let maxRGlobal = 200;
+
     let treeParticles3D = [];
     let snowFlakes = [];
-    let seaCreatures = [];
+    let bokehOrbs = [];
+    let skyStars = [];
+    let goldenMotes = [];
+    let magicSpiral = [];
     let burstParticles = [];
+    let fireworksRockets = [];
+    let fireworkSparks = [];
     let sleighTrail = [];
+
     let snowOn = true;
     let time = 0;
     let started = false;
@@ -235,12 +284,13 @@
 
     function buildScene() {
       treeParticles3D = [];
-      // Tự co giãn thông minh theo cả chiều rộng (điện thoại/đa nhiệm) lẫn chiều cao (laptop)
       const isNarrow = w < 640;
       const treeH = Math.min(h * (isNarrow ? 0.54 : 0.65), w * 1.15, 500);
       const maxR = Math.min(treeH * 0.52, w * (isNarrow ? 0.36 : 0.32));
+      treeHGlobal = treeH;
+      maxRGlobal = maxR;
 
-      // 1. THÂN TRỤ GỖ: Rõ nét ở gốc dưới cùng, làm mờ dần phần bị tán lá che
+      // 1. THÂN TRỤ GỖ
       const bottomTierY = -treeH * 0.13;
       for (let i = 0; i < 620; i++) {
         const isBase = i < 340;
@@ -264,11 +314,12 @@
           phase: Math.random() * Math.PI * 2,
           speed: 0.01,
           glow: 0,
+          isTreeLight: false,
           ...randomStart(),
         });
       }
 
-      // 2. 5 TẦNG LÁ TAM GIÁC XẾP KHÍT HƠN (giảm khoảng hở giữa các tầng)
+      // 2. 5 TẦNG LÁ TAM GIÁC + ĐÈN CÂY THÔNG PHÁT SÁNG LUÂN PHIÊN
       const tiers = [
         { topY: -treeH, bottomY: -treeH * 0.74, maxR: maxR * 0.36, count: 560, branches: 7 },
         { topY: -treeH * 0.84, bottomY: -treeH * 0.56, maxR: maxR * 0.54, count: 820, branches: 9 },
@@ -281,6 +332,7 @@
       const midLeaves = ["#059669", "#10b981", "#34d399"];
       const outerLeaves = ["#2dd4bf", "#6ee7b7", "#a7f3d0"];
       const ornamentColors = ["#fb7185", "#f43f5e", "#fde047", "#38bdf8", "#a78bfa", "#fb923c", "#ffffff"];
+      const alternatingLightColors = ["#fef08a", "#fb7185", "#6ee7b7", "#38bdf8", "#fde047"];
 
       tiers.forEach((tier, tIdx) => {
         for (let i = 0; i < tier.count; i++) {
@@ -306,7 +358,7 @@
           } else if (isOrnament) {
             color = ornamentColors[Math.floor(Math.random() * ornamentColors.length)];
             size = Math.random() * 3.4 + 2.3;
-            glow = 11;
+            glow = 12;
           } else if (fillRatio < 0.74) {
             color = innerLeaves[Math.floor(Math.random() * innerLeaves.length)];
           } else if (fillRatio < 0.90) {
@@ -325,12 +377,14 @@
             phase: Math.random() * Math.PI * 2,
             speed: Math.random() * 0.032 + 0.014,
             glow,
+            isTreeLight: isOrnament,
+            lightGroup: (tIdx + i) % 4,
             ...randomStart(),
           });
         }
 
-        // Viền đèn vàng lấp lánh chạy quanh rìa dưới mỗi tầng lá
-        const rimCount = 28 + tIdx * 10;
+        // Viền đèn cây thông phát sáng luân phiên
+        const rimCount = 30 + tIdx * 10;
         for (let j = 0; j < rimCount; j++) {
           const angle = (j / rimCount) * Math.PI * 2;
           const branchWave = 0.90 + 0.14 * Math.abs(Math.cos(angle * tier.branches * 0.5));
@@ -338,12 +392,14 @@
             radius: tier.maxR * branchWave * 1.02,
             angle,
             yOffset: tier.bottomY + Math.sin(j * 0.8) * 3.5,
-            color: j % 2 === 0 ? "#fef08a" : "#fbbf24",
-            size: 2.7,
+            color: alternatingLightColors[(j + tIdx) % alternatingLightColors.length],
+            size: 2.9,
             alphaScale: 1.0,
-            phase: j * 0.25 + tIdx,
-            speed: 0.045,
-            glow: 9,
+            phase: j * 0.4 + tIdx * 0.7,
+            speed: 0.055,
+            glow: 14,
+            isTreeLight: true,
+            lightGroup: j % 4,
             ...randomStart(),
           });
         }
@@ -351,9 +407,9 @@
 
       // 3. Ngôi sao đỉnh cây rực sáng
       const starY = -treeH - 16;
-      for (let i = 0; i < 120; i++) {
+      for (let i = 0; i < 130; i++) {
         const a = Math.random() * Math.PI * 2;
-        const spike = i % 2 === 0 ? 28 : 11;
+        const spike = i % 2 === 0 ? 30 : 12;
         const r = Math.random() * spike;
         treeParticles3D.push({
           radius: Math.abs(Math.cos(a * 5) * r * 0.85),
@@ -363,8 +419,9 @@
           size: Math.random() * 2.8 + 1.5,
           alphaScale: 1.0,
           phase: Math.random() * Math.PI * 2,
-          speed: 0.05,
-          glow: 14,
+          speed: 0.055,
+          glow: 16,
+          isTreeLight: false,
           ...randomStart(),
         });
       }
@@ -390,156 +447,285 @@
             alphaScale: 1.0,
             phase: Math.random() * Math.PI * 2,
             speed: 0.04,
-            glow: 5,
+            glow: 6,
+            isTreeLight: false,
             ...randomStart(),
           });
         }
       });
 
-      // 5. Tuyết rơi tự nhiên
-      snowFlakes = Array.from({ length: 140 }, () => ({
+      // 5. BOKEH: Quầng sáng mờ ảo phía sau
+      const bokehColors = [
+        "rgba(253, 224, 71, 0.14)",
+        "rgba(110, 231, 183, 0.12)",
+        "rgba(244, 114, 182, 0.10)",
+        "rgba(125, 211, 252, 0.12)",
+        "rgba(196, 181, 253, 0.10)",
+      ];
+      bokehOrbs = Array.from({ length: isNarrow ? 14 : 22 }, () => ({
         x: Math.random() * w,
-        y: Math.random() * h,
-        r: Math.random() * 2.8 + 0.9,
-        vy: Math.random() * 0.85 + 0.28,
-        vx: (Math.random() - 0.5) * 0.45,
+        y: Math.random() * h * 0.88,
+        r: (isNarrow ? 28 : 42) + Math.random() * (isNarrow ? 45 : 75),
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: (Math.random() - 0.5) * 0.18,
         phase: Math.random() * Math.PI * 2,
-        o: Math.random() * 0.65 + 0.25,
+        color: bokehColors[Math.floor(Math.random() * bokehColors.length)],
       }));
 
-      // 6. ĐÀN 8 CÁ & 10 CÁ NÓC MÀU NEON SÁNG NỔI BẬT (TỰ CO GIÃN THEO MÀN HÌNH)
-      const fishPalettes = [
-        { c: "#00f2fe", f: "#e0f2fe" }, // Xanh cyan sáng rực
-        { c: "#ff4ecd", f: "#fce7f3" }, // Hồng neon
-        { c: "#ffea00", f: "#fef9c3" }, // Vàng chanh phát sáng
-        { c: "#00ff87", f: "#d1fae5" }, // Xanh ngọc mint sáng
-        { c: "#c084fc", f: "#f3e8ff" }, // Tím oải hương sáng
-        { c: "#ff6b6b", f: "#ffe4e6" }, // Đỏ san hô sáng
-      ];
-      const creatureTypes = [
-        ...Array(8).fill("fish"),
-        ...Array(10).fill("puffer"),
-      ];
-      const creatureScaleFactor = Math.min(1, Math.max(0.55, w / 680));
-      seaCreatures = creatureTypes.map((type, idx) => {
-        const pal = fishPalettes[idx % fishPalettes.length];
-        return {
-          type,
-          orbitX: w * (isNarrow ? 0.34 + Math.random() * 0.08 : 0.24 + Math.random() * 0.22),
-          orbitY: h * (0.10 + Math.random() * 0.18),
-          centerY: h * (isNarrow ? 0.30 + Math.random() * 0.38 : 0.26 + Math.random() * 0.46),
-          speed: 0.0028 + Math.random() * 0.0042,
-          phase: (idx / creatureTypes.length) * Math.PI * 2 + Math.random() * 0.4,
-          scale: (type === "puffer" ? 0.54 + Math.random() * 0.42 : 0.58 + Math.random() * 0.40) * creatureScaleFactor,
-          color: pal.c,
-          finColor: pal.f,
-        };
+      // 6. NGÔI SAO: Nhấp nháy ngẫu nhiên
+      skyStars = Array.from({ length: isNarrow ? 42 : 70 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h * 0.72,
+        r: Math.random() * 2.2 + 0.8,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.015 + Math.random() * 0.045,
+        isCross: Math.random() < 0.35,
+        color: Math.random() < 0.6 ? "#ffffff" : "#fef08a",
+      }));
+
+      // 7. HẠT VÀNG: Bay lên xung quanh cây
+      goldenMotes = Array.from({ length: isNarrow ? 34 : 52 }, () => ({
+        xOffset: (Math.random() - 0.5) * (maxR * 2.9),
+        y: h - 55 - Math.random() * (treeH * 1.15),
+        r: Math.random() * 2.4 + 0.9,
+        vy: 0.35 + Math.random() * 0.65,
+        swayPhase: Math.random() * Math.PI * 2,
+        swayAmp: 0.35 + Math.random() * 0.7,
+        alpha: 0.4 + Math.random() * 0.6,
+        twinkleSpeed: 0.04 + Math.random() * 0.05,
+      }));
+
+      // 8. ÁNH SÁNG PHÉP THUẬT: 2 dải xoắn ốc xoay vòng quanh cây
+      magicSpiral = [];
+      for (let s = 0; s < 2; s++) {
+        for (let i = 0; i < 42; i++) {
+          magicSpiral.push({
+            strand: s,
+            t: i / 42,
+            size: i % 5 === 0 ? 3.2 : 1.7,
+            color: s === 0 ? "#fef08a" : "#6ee7b7",
+            glow: s === 0 ? "#facc15" : "#2dd4bf",
+            phase: i * 0.35 + s * Math.PI,
+          });
+        }
+      }
+
+      // 9. TUYẾT RƠI: Tăng mật độ rơi nhiều hơn một chút
+      snowFlakes = Array.from({ length: 220 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 3.0 + 0.8,
+        vy: Math.random() * 1.05 + 0.32,
+        vx: (Math.random() - 0.5) * 0.5,
+        phase: Math.random() * Math.PI * 2,
+        o: Math.random() * 0.68 + 0.28,
+      }));
+    }
+
+    // ==================== HIỆU ỨNG PHÁO BÔNG TỰ ĐỘNG TRÊN BẦU TRỜI ====================
+    const fireworkPalettes = [
+      ["#fde047", "#fef9c3", "#f59e0b"],
+      ["#fb7185", "#fda4af", "#fef08a"],
+      ["#38bdf8", "#bae6fd", "#6ee7b7"],
+      ["#c084fc", "#f5d0fe", "#fde047"],
+      ["#4ade80", "#a7f3d0", "#ffffff"],
+    ];
+
+    function launchFirework() {
+      const sideMargin = Math.max(40, w * 0.12);
+      const targetX = sideMargin + Math.random() * (w - sideMargin * 2);
+      const targetY = h * (0.14 + Math.random() * 0.28);
+      const palette = fireworkPalettes[Math.floor(Math.random() * fireworkPalettes.length)];
+      fireworksRockets.push({
+        x: targetX + (Math.random() - 0.5) * 60,
+        y: h - 30,
+        vx: (targetX - (targetX + (Math.random() - 0.5) * 60)) * 0.015,
+        vy: -(5.6 + Math.random() * 2.2),
+        targetY,
+        color: palette[0],
+        palette,
       });
     }
 
-    function drawParticleFish(x, y, dir, scale, color, finColor, phase) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.scale(dir * scale, scale);
-      const tailWag = Math.sin(time * 0.12 + phase) * 5;
-
-      // Bật hào quang sáng cho thân cá
-      ctx.shadowColor = color;
-      ctx.shadowBlur = 12;
-
-      for (let i = 0; i < 36; i++) {
-        const t = (i / 36) * Math.PI * 2;
-        ctx.fillStyle = color;
-        ctx.globalAlpha = 0.88 + Math.sin(time * 0.08 + i) * 0.12;
-        ctx.beginPath();
-        ctx.arc(Math.cos(t) * 20, Math.sin(t) * 11, 2.1, 0, Math.PI * 2);
-        ctx.fill();
+    function explodeFirework(x, y, palette) {
+      const count = w < 640 ? 34 : 52;
+      for (let i = 0; i < count; i++) {
+        const angle = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.14;
+        const speed = 1.6 + Math.random() * 3.0;
+        fireworkSparks.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          decay: 0.012 + Math.random() * 0.012,
+          color: palette[i % palette.length],
+          r: 1.6 + Math.random() * 1.6,
+        });
       }
-
-      ctx.shadowColor = finColor;
-      ctx.shadowBlur = 10;
-      for (let i = 0; i < 12; i++) {
-        const ratio = i / 12;
-        ctx.fillStyle = finColor;
-        ctx.beginPath();
-        ctx.arc(-20 - ratio * 12, (ratio - 0.5) * 18 + tailWag, 1.85, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      ctx.shadowBlur = 6;
-      ctx.shadowColor = "#ffffff";
-      ctx.fillStyle = "#ffffff";
-      ctx.globalAlpha = 1;
-      ctx.beginPath();
-      ctx.arc(10, -3, 2.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
     }
 
-    function drawParticlePuffer(x, y, dir, scale, color, finColor, phase) {
+    function drawFireworks() {
+      // Bắn định kỳ ~1.6 giây một quả (chỉ bắn khi cây đã tụ hình)
+      if (assembleProgress > 0.65 && time % 95 === 0) {
+        launchFirework();
+      }
+      if (assembleProgress > 0.85 && time % 150 === 45) {
+        launchFirework();
+      }
+
       ctx.save();
-      ctx.translate(x, y);
-      const puff = 1 + Math.sin(time * 0.04 + phase) * 0.12;
-      ctx.scale(dir * scale * puff, scale * puff);
-      const radius = 16;
+      for (let i = fireworksRockets.length - 1; i >= 0; i--) {
+        const r = fireworksRockets[i];
+        r.x += r.vx;
+        r.y += r.vy;
+        r.vy += 0.055;
 
-      // Bật hào quang sáng cho cá nóc
-      ctx.shadowColor = color;
-      ctx.shadowBlur = 12;
-
-      for (let i = 0; i < 40; i++) {
-        const a = (i / 40) * Math.PI * 2;
-        ctx.fillStyle = color;
-        ctx.globalAlpha = 0.88 + Math.sin(time * 0.08 + i) * 0.12;
+        ctx.fillStyle = r.color;
+        ctx.shadowColor = r.color;
+        ctx.shadowBlur = 10;
         ctx.beginPath();
-        ctx.arc(Math.cos(a) * radius, Math.sin(a) * radius, 2.0, 0, Math.PI * 2);
+        ctx.arc(r.x, r.y, 2.2, 0, Math.PI * 2);
         ctx.fill();
-      }
 
-      ctx.shadowColor = finColor;
-      ctx.shadowBlur = 10;
-      ctx.fillStyle = finColor;
-      for (let i = 0; i < 10; i++) {
-        const a = (i / 10) * Math.PI * 2;
-        ctx.beginPath();
-        ctx.arc(Math.cos(a) * (radius + 5), Math.sin(a) * (radius + 5), 1.85, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.beginPath();
-      ctx.arc(-radius - 6, Math.sin(time * 0.15 + phase) * 3, 3.2, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.shadowBlur = 6;
-      ctx.shadowColor = "#ffffff";
-      ctx.fillStyle = "#ffffff";
-      ctx.globalAlpha = 1;
-      ctx.beginPath();
-      ctx.arc(6.5, -3.5, 3.1, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-      ctx.fillStyle = "#0f172a";
-      ctx.beginPath();
-      ctx.arc(7.8, -3.5, 1.3, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    }
-
-    function drawSeaCreatures() {
-      const cx = w / 2;
-      for (const c of seaCreatures) {
-        const t = time * c.speed + c.phase;
-        const x = cx + Math.sin(t) * c.orbitX;
-        const y = c.centerY + Math.sin(t * 2) * c.orbitY * 0.45;
-        const dir = Math.cos(t) >= 0 ? 1 : -1;
-        if (c.type === "puffer") {
-          drawParticlePuffer(x, y, dir, c.scale, c.color, c.finColor, c.phase);
-        } else {
-          drawParticleFish(x, y, dir, c.scale, c.color, c.finColor, c.phase);
+        if (r.y <= r.targetY || r.vy >= -0.3) {
+          explodeFirework(r.x, r.y, r.palette);
+          fireworksRockets.splice(i, 1);
         }
       }
+
+      for (let i = fireworkSparks.length - 1; i >= 0; i--) {
+        const sp = fireworkSparks[i];
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.vx *= 0.985;
+        sp.vy = sp.vy * 0.985 + 0.032;
+        sp.life -= sp.decay;
+
+        if (sp.life <= 0) {
+          fireworkSparks.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = sp.life;
+        ctx.fillStyle = sp.color;
+        ctx.shadowColor = sp.color;
+        ctx.shadowBlur = 8;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.r * sp.life + 0.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
     }
 
-    // ==================== ÔNG GIÀ NOEL & TUẦN LỘC (TỰ CO GIÃN KHÔNG BỊ CẮT MÉP) ====================
+    // ==================== VẼ BOKEH MỜ ẢO PHÍA SAU ====================
+    function drawBokeh() {
+      for (const b of bokehOrbs) {
+        b.x += b.vx;
+        b.y += b.vy;
+        b.phase += 0.008;
+        if (b.x < -b.r) b.x = w + b.r;
+        if (b.x > w + b.r) b.x = -b.r;
+        if (b.y < -b.r) b.y = h * 0.85;
+        if (b.y > h * 0.95) b.y = -b.r;
+
+        const alphaMod = 0.72 + 0.28 * Math.sin(b.phase);
+        const grad = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+        grad.addColorStop(0, b.color);
+        grad.addColorStop(0.65, b.color.replace(/[\d.]+\)$/, "0.04)"));
+        grad.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.save();
+        ctx.globalAlpha = alphaMod * assembleProgress;
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    // ==================== VẼ NGÔI SAO NHẤP NHÁY NGẪU NHIÊN ====================
+    function drawSkyStars() {
+      ctx.save();
+      for (const st of skyStars) {
+        const tw = 0.2 + 0.8 * Math.pow(Math.abs(Math.sin(time * st.speed + st.phase)), 2);
+        ctx.globalAlpha = tw * assembleProgress;
+        ctx.fillStyle = st.color;
+        ctx.shadowColor = st.color;
+        ctx.shadowBlur = 8;
+
+        if (st.isCross) {
+          const len = st.r * (2.2 + tw * 1.4);
+          ctx.beginPath();
+          ctx.moveTo(st.x, st.y - len);
+          ctx.quadraticCurveTo(st.x, st.y, st.x + len, st.y);
+          ctx.quadraticCurveTo(st.x, st.y, st.x, st.y + len);
+          ctx.quadraticCurveTo(st.x, st.y, st.x - len, st.y);
+          ctx.quadraticCurveTo(st.x, st.y, st.x, st.y - len);
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, st.r * (0.75 + tw * 0.45), 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.restore();
+    }
+
+    // ==================== VẼ HẠT VÀNG BAY LÊN XUNG QUANH CÂY ====================
+    function drawGoldenMotes(cx, baseBottom) {
+      ctx.save();
+      for (const m of goldenMotes) {
+        m.y -= m.vy;
+        m.swayPhase += 0.025;
+        const x = cx + m.xOffset + Math.sin(m.swayPhase) * 14 * m.swayAmp;
+
+        if (m.y < baseBottom - treeHGlobal - 70) {
+          m.y = baseBottom + 10 + Math.random() * 25;
+          m.xOffset = (Math.random() - 0.5) * (maxRGlobal * 2.9);
+        }
+
+        const heightRatio = Math.max(0, Math.min(1, (baseBottom - m.y) / (treeHGlobal + 60)));
+        const fade = Math.sin(heightRatio * Math.PI);
+        const twinkle = 0.55 + 0.45 * Math.sin(time * m.twinkleSpeed + m.swayPhase);
+
+        ctx.globalAlpha = fade * twinkle * m.alpha * assembleProgress;
+        ctx.fillStyle = "#fef08a";
+        ctx.shadowColor = "#facc15";
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.arc(x, m.y, m.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // ==================== VẼ ÁNH SÁNG PHÉP THUẬT XOAY VÒNG QUANH CÂY ====================
+    function drawMagicSpiral(cx, baseBottom, isFront) {
+      ctx.save();
+      const spiralSpeed = time * 0.026;
+      for (const p of magicSpiral) {
+        const angle = spiralSpeed + p.t * Math.PI * 5.2 + p.strand * Math.PI;
+        const sinA = Math.sin(angle);
+        if (isFront ? sinA < 0 : sinA >= 0) continue;
+
+        const coneR = (1 - p.t * 0.92) * (maxRGlobal * 1.18) + 14;
+        const x = cx + Math.cos(angle) * coneR;
+        const y = baseBottom - 16 - p.t * (treeHGlobal + 8);
+        const depthAlpha = isFront ? 0.9 : 0.38;
+        const pulse = 0.75 + 0.35 * Math.sin(time * 0.08 + p.phase);
+
+        ctx.globalAlpha = depthAlpha * pulse * assembleProgress;
+        ctx.fillStyle = p.color;
+        ctx.shadowColor = p.glow;
+        ctx.shadowBlur = isFront ? 14 : 6;
+        ctx.beginPath();
+        ctx.arc(x, y, p.size * (isFront ? 1.1 : 0.75), 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // ==================== ÔNG GIÀ NOEL & TUẦN LỘC ====================
     function drawFlyingSanta() {
       const t = time * 0.0046;
       const isNarrow = w < 640;
@@ -547,7 +733,7 @@
       const rx = Math.max(40, w * (isNarrow ? 0.26 : 0.34));
       const ry = Math.max(25, h * (isNarrow ? 0.07 : 0.13));
       const sx = w / 2 + Math.sin(t) * rx;
-      const sy = h * (isNarrow ? 0.27 : 0.22) + Math.sin(t * 2) * ry * 0.55;
+      const sy = h * (isNarrow ? 0.26 : 0.21) + Math.sin(t * 2) * ry * 0.55;
       const dir = Math.cos(t) >= 0 ? 1 : -1;
 
       if (time % 2 === 0) {
@@ -789,9 +975,9 @@
 
     function spawnBurst(x, y) {
       pulseBoost = 1;
-      for (let i = 0; i < 45; i++) {
+      for (let i = 0; i < 48; i++) {
         const a = Math.random() * Math.PI * 2;
-        const spd = Math.random() * 4.5 + 1.2;
+        const spd = Math.random() * 4.8 + 1.2;
         burstParticles.push({
           x, y,
           vx: Math.cos(a) * spd,
@@ -820,13 +1006,34 @@
       const baseBottom = h - (w < 640 ? 58 : 66);
       const rot = time * 0.0045;
 
-      const glow = ctx.createRadialGradient(cx, h * 0.56, 20, cx, h * 0.56, Math.min(w, h) * 0.48);
-      glow.addColorStop(0, `rgba(16, 185, 129, ${(0.24 + pulseBoost * 0.25) * assembleProgress})`);
-      glow.addColorStop(0.5, `rgba(56, 189, 248, ${(0.06 + pulseBoost * 0.1) * assembleProgress})`);
+      // 1. Bokeh mờ ảo phía sau
+      drawBokeh();
+
+      // 2. Ngôi sao nhấp nháy ngẫu nhiên
+      drawSkyStars();
+
+      // 3. Pháo bông tự động trên bầu trời
+      drawFireworks();
+
+      // 4. Hào quang tỏa sáng nhẹ phía sau cây & ngôi sao
+      const auraBreath = 0.86 + 0.14 * Math.sin(time * 0.025);
+      const glow = ctx.createRadialGradient(
+        cx, baseBottom - treeHGlobal * 0.48, 18,
+        cx, baseBottom - treeHGlobal * 0.48, Math.min(w, h) * 0.50
+      );
+      glow.addColorStop(0, `rgba(16, 185, 129, ${(0.28 * auraBreath + pulseBoost * 0.25) * assembleProgress})`);
+      glow.addColorStop(0.45, `rgba(250, 204, 21, ${(0.09 * auraBreath + pulseBoost * 0.12) * assembleProgress})`);
       glow.addColorStop(1, "rgba(0, 0, 0, 0)");
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, w, h);
 
+      // 5. Ánh sáng phép thuật xoay vòng (nửa sau cây)
+      if (assembleProgress > 0.35) {
+        drawMagicSpiral(cx, baseBottom, false);
+      }
+
+      // 6. Cây thông + Đèn cây thông phát sáng luân phiên
+      const activeLightGroup = Math.floor(time / 24) % 4;
       const projected = treeParticles3D.map((p) => {
         const a = p.angle + rot;
         const x3d = Math.cos(a) * p.radius;
@@ -847,28 +1054,41 @@
 
       for (const item of projected) {
         const { p, sx, sy, depth } = item;
-        const twinkle = 0.55 + 0.45 * Math.abs(Math.sin(time * p.speed + p.phase));
+        let twinkle = 0.55 + 0.45 * Math.abs(Math.sin(time * p.speed + p.phase));
+        let sizeBoost = 1;
+        let glowBlur = p.glow;
+
+        if (p.isTreeLight) {
+          const isOn = p.lightGroup === activeLightGroup || p.lightGroup === (activeLightGroup + 2) % 4;
+          twinkle = isOn ? 1.0 : 0.32;
+          sizeBoost = isOn ? 1.28 : 0.85;
+          glowBlur = isOn ? 18 : 4;
+        }
+
         const aScale = p.alphaScale !== undefined ? p.alphaScale : 1;
         ctx.fillStyle = p.color;
         ctx.globalAlpha = Math.min(1, (twinkle * depth * 0.95 + pulseBoost * 0.35) * aScale);
-        if (p.glow > 0) {
+        if (glowBlur > 0) {
           ctx.shadowColor = p.color;
-          ctx.shadowBlur = p.glow;
+          ctx.shadowBlur = glowBlur;
         } else {
           ctx.shadowBlur = 0;
         }
         ctx.beginPath();
-        ctx.arc(sx, sy, p.size * depth * (p.glow > 8 ? 1 + pulseBoost * 0.3 : 1), 0, Math.PI * 2);
+        ctx.arc(sx, sy, p.size * depth * sizeBoost * (p.glow > 8 ? 1 + pulseBoost * 0.25 : 1), 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.shadowBlur = 0;
       ctx.globalAlpha = 1;
 
+      // 7. Ánh sáng phép thuật xoay vòng (nửa trước cây) + Hạt vàng bay lên + Ông già Noel
       if (assembleProgress > 0.35) {
-        drawSeaCreatures();
+        drawMagicSpiral(cx, baseBottom, true);
+        drawGoldenMotes(cx, baseBottom);
         drawFlyingSanta();
       }
 
+      // 8. Hạt pháo hoa khi bấm vào màn hình
       for (let i = burstParticles.length - 1; i >= 0; i--) {
         const bp = burstParticles[i];
         bp.x += bp.vx;
@@ -884,6 +1104,7 @@
       }
       ctx.globalAlpha = 1;
 
+      // 9. Tuyết rơi liên tục
       if (snowOn) {
         for (const s of snowFlakes) {
           s.phase += 0.015;
@@ -924,8 +1145,8 @@
   // ==================== NHẠC NỀN TỪ FILE NOEL.MP4 ====================
   const musicPlayer = (() => {
     const audio = new Audio("https://raw.githubusercontent.com/PN06/noel_2026/main/noel.mp4");
-    audio.loop = true;    // Tự động lặp lại khi hết bài
-    audio.volume = 0.7;   // Âm lượng (0.0 -> 1.0)
+    audio.loop = true;
+    audio.volume = 0.7;
     let isPlaying = false;
 
     return {
